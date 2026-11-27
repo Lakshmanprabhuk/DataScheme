@@ -78,7 +78,7 @@ footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 0 30px}
  <nav id="nav" role="tablist"></nav>
 </div></header>
 <main><div class="w" id="view"></div></main>
-<footer>Workflow guide for the DairyTop Delivery demo build · all names and data in the demo are sample data</footer>
+<footer>Workflow guide for DairyTop Delivery · customer and staff names come from DairyTop; orders, trips and drivers shown are example scenarios</footer>
 
 <script>
 const ROLES=[
@@ -97,7 +97,7 @@ admin:{
  title:'Admin',tag:'Controls who may use the system, for how long, and keeps the record of everything done.',
  sees:['Access','Approvals','Audit log'],
  goal:'Only verified people hold access, access expires, and every action can be traced back to a person.',
- tryit:'Demo: sign in as Admin. Open Access, then Approvals (Carrier Driver B is waiting), then Audit log.',
+ tryit:'Try it: sign in as Admin. Open Access, then Approvals (Carrier Driver B is waiting), then Audit log.',
  states:[['Invited','p-sky'],['Awaiting approval','p-amb'],['Active','p-gr'],['Suspended','p-red'],['Removed','p-g']],
  stateNote:'Invited, then Awaiting approval after phone verification, then Active. Active people can be Suspended, then reactivated or Removed.',
  steps:[
@@ -128,7 +128,7 @@ dispatcher:{
  title:'Dispatcher',tag:'Turns imported orders into planned, assigned and monitored deliveries.',
  sees:['Dispatch board','Trips','Traceability','Exceptions','Microfas'],
  goal:'Every order line ends up delivered, returned or consciously left open, and nothing is counted twice.',
- tryit:'Demo: sign in as Johan (dispatcher). Approve an open order, plan it, publish the trip.',
+ tryit:'Try it: sign in as Johan (dispatcher). Approve an open order, plan it, publish the trip.',
  steps:[
   {t:'Review imported orders',d:'Orders arrive from Microfas on the Dispatch board. The card shows missing information, such as unknown weight or missing delivery window, before anything can be planned.',
    r:[['Microfas','stays the owner of commercial order data']]},
@@ -156,7 +156,7 @@ warehouse:{
  title:'Warehouse',tag:'Verifies what leaves and what comes back.',
  sees:['Release requests','Pick lists','Returns'],
  goal:'A truck leaves only with what was planned, with batch numbers recorded, and returned goods are booked back in.',
- tryit:'Demo: first sign in as Driver One and request release with 75 of 80 bags, then sign in as Leon (warehouse).',
+ tryit:'Try it: first sign in as Driver One and request release with 75 of 80 bags, then sign in as Leon (warehouse).',
  steps:[
   {t:'Prepare from the pick list',d:'Accepted trips appear as pick lists with products, quantities and batch-tracked items marked.',
    r:[['Driver','sees the same lines when loading']]},
@@ -179,7 +179,7 @@ owndriver:{
  title:'DairyTop driver',tag:'Loads, drives, unloads and collects the customer’s acknowledgement on a phone.',
  sees:['Today','Trip','Issues','History'],
  goal:'Every stop ends with proof: counts, location, damage, and the customer’s own acknowledgement.',
- tryit:'Demo: sign in as Driver One. Start loading, enter 75 instead of 80 bags, then request release.',
+ tryit:'Try it: sign in as Driver One. Start loading, enter 75 instead of 80 bags, then request release.',
  steps:[
   {t:'Accept the trip',d:'The trip appears under Today with stops and weight. The driver accepts or declines.',
    r:[['Dispatcher','sees the trip as Accepted']]},
@@ -206,7 +206,7 @@ extdriver:{
  title:'External driver',tag:'A one-off or carrier driver who sees only the one trip they were nominated for.',
  sees:['Today','Trip','Issues','History'],
  goal:'Give outside drivers exactly enough access to do one job, and no more.',
- tryit:'Demo: sign in as Marijke (carrier), accept and nominate Carrier Driver A, then sign in as Carrier Driver A.',
+ tryit:'Try it: sign in as Coordinator A (carrier), accept and nominate Carrier Driver A, then sign in as Carrier Driver A.',
  steps:[
   {t:'Be invited and approved',d:'Admin invites the driver with a time-limited access period and records the three checks. Carrier drivers can instead be nominated by their carrier.',
    r:[['Admin','sees the driver in Access with the access end date']]},
@@ -227,7 +227,7 @@ carrier:{
  title:'Carrier coordinator',tag:'Works for an external transport company: accepts jobs and nominates drivers.',
  sees:['Transport jobs','Deliveries','Drivers & vehicles'],
  goal:'Carriers handle their own drivers while DairyTop keeps control over who may touch the goods.',
- tryit:'Demo: sign in as Marijke (Carrier A coordinator). A transport job is waiting.',
+ tryit:'Try it: sign in as Coordinator A (Carrier A). A transport job is waiting.',
  steps:[
   {t:'Receive a job',d:'The dispatcher sends a trip to the carrier. The coordinator sees stops, weight, delivery window and equipment needs such as a pallet truck.',
    r:[['Dispatcher','sees the trip as Offered to carrier']]},
@@ -249,7 +249,7 @@ customer:{
  title:'Customer',tag:'The farm that receives the goods. No account, no password.',
  sees:['A delivery-specific link','A receipt page'],
  goal:'The customer confirms what they actually received, in their own words and on their own phone.',
- tryit:'Demo: as Driver One at the stop, send the link, then choose Customer on the login screen.',
+ tryit:'Try it: as Driver One at the stop, send the link, then choose Customer on the login screen.',
  steps:[
   {t:'Receive the secure link',d:'After unloading, the driver sends a link that works for this delivery only. It goes to the contact on file.',
    r:[['Driver','sees the stop as Awaiting acknowledgement']]},
@@ -321,7 +321,7 @@ function role(id){
  <div class="card"><h2>Workflow</h2><p class="hint">Each step shows what the person does and what other roles see as a result.</p><div class="steps">${steps}</div></div>
  ${mat}
  <div class="card"><h2>Rules</h2><ul class="rules">${d.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
- <div class="try"><span><b>Try it:</b> ${esc(d.tryit)}</span></div>`;
+ <div class="try"><span><b>Try it:</b> ${esc(d.tryit.replace(/^Try it: /,''))}</span></div>`;
 }
 
 function render(id){
