@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>DairyTop Delivery · Role workflows</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1F3741;--sky:#40BCF3;--bg:#EEF2F3;--card:#fff;--ink:#1F3741;--mut:#5E7078;--line:#D9E1E4;--green:#2E9E64;--amb:#B7791F;--red:#C2403A}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'DM Sans',system-ui,sans-serif;font-size:15px;line-height:1.55}
+h1,h2,h3{font-family:'Outfit','DM Sans',sans-serif;margin:0;font-weight:600}
+header{background:var(--navy);color:#fff}
+.w{max-width:1100px;margin:0 auto;padding:0 20px}
+.top{display:flex;align-items:center;gap:12px;padding:14px 0}
+.logo{font-family:Outfit;font-weight:700;font-size:20px}.logo b{color:var(--sky)}
+.top .sub{margin-left:auto;font-size:13px;opacity:.75}
+nav{display:flex;gap:4px;flex-wrap:wrap;padding-bottom:10px}
+nav button{font:inherit;font-size:14px;font-weight:500;border:0;background:transparent;color:#C9D6DB;padding:8px 14px;border-radius:8px;cursor:pointer}
+nav button:hover{background:rgba(255,255,255,.08)}
+nav button[aria-selected=true]{background:rgba(64,188,243,.2);color:#fff}
+main{padding:28px 0 60px}
+h1{font-size:34px;margin-bottom:6px}
+.lead{color:var(--mut);max-width:720px;margin:0 0 22px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;margin-bottom:16px}
+.card h2{font-size:20px;margin-bottom:4px}
+.card .hint{color:var(--mut);font-size:13.5px;margin:0 0 14px}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{background:#E4F5FD;color:#0B6C97;border-radius:999px;padding:3px 11px;font-size:13px;font-weight:500}
+.chip.g{background:#E8EEF0;color:var(--mut)}
+.meta{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.meta h3{font-size:12px;letter-spacing:.06em;text-transform:uppercase;color:var(--mut);margin-bottom:6px;font-family:'DM Sans'}
+.steps{display:grid;gap:0}
+.step{display:grid;grid-template-columns:44px 1fr;gap:14px;position:relative;padding-bottom:18px}
+.step:last-child{padding-bottom:0}
+.step:not(:last-child)::before{content:"";position:absolute;left:21px;top:40px;bottom:0;width:2px;background:var(--line)}
+.n{width:42px;height:42px;border-radius:50%;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:Outfit;font-weight:600}
+.step.alt .n{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.sb h3{font-size:16.5px;margin:2px 0 2px}
+.sb p{margin:0 0 8px;color:#35505A}
+.ref{display:grid;gap:5px}
+.ref div{font-size:13.5px;background:#F5F8F9;border:1px solid var(--line);border-left:3px solid var(--sky);border-radius:6px;padding:6px 10px}
+.ref b{color:#0B6C97}
+.states{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.pill{border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700}
+.p-sky{background:#E4F5FD;color:#0B6C97}.p-amb{background:#FDF1DC;color:#8A5A12}.p-gr{background:#E1F4EA;color:#1F7A4D}.p-red{background:#FBE5E3;color:#A32F2A}.p-g{background:#E8EEF0;color:#4B5E66}
+.ar{color:var(--mut);font-size:13px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);font-weight:700}
+tr:last-child td{border-bottom:0}
+.scroll{overflow-x:auto}
+ul.rules{margin:0;padding-left:20px}ul.rules li{margin:4px 0}
+.try{background:var(--navy);color:#fff;border-radius:14px;padding:16px 20px;display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+.try b{color:var(--sky)}
+.lane{display:grid;grid-template-columns:130px 1fr;gap:14px;padding:10px 0;border-bottom:1px solid var(--line);align-items:start}
+.lane:last-child{border-bottom:0}
+.lane>b{font-family:Outfit}
+.lane span{color:#35505A}
+.tl{display:grid;gap:10px}
+.tl .row{display:grid;grid-template-columns:34px 140px 1fr;gap:12px;align-items:start;padding:8px 0;border-bottom:1px dashed var(--line)}
+.tl .row:last-child{border-bottom:0}
+.tl .k{width:30px;height:30px;border-radius:50%;background:var(--navy);color:#fff;font-family:Outfit;font-weight:600;display:flex;align-items:center;justify-content:center;font-size:14px}
+.tl .who{font-weight:700;color:#0B6C97}
+.rolegrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.rolecard{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fff;cursor:pointer;text-align:left;font:inherit;color:inherit}
+.rolecard:hover{border-color:var(--sky)}
+.rolecard h3{font-size:17px;margin-bottom:3px}.rolecard p{margin:0;color:var(--mut);font-size:13.5px}
+footer{color:var(--mut);font-size:12.5px;text-align:center;padding:10px 0 30px}
+@media(max-width:640px){h1{font-size:27px}.tl .row{grid-template-columns:30px 1fr}.tl .row .who{grid-column:2}.lane{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header><div class="w">
+ <div class="top"><div class="logo">DairyTop <b>Delivery</b></div><div class="sub">Role workflows · how each person works and what the others see</div></div>
+ <nav id="nav" role="tablist"></nav>
+</div></header>
+<main><div class="w" id="view"></div></main>
+<footer>Workflow guide for the DairyTop Delivery demo build · all names and data in the demo are sample data</footer>
+
+<script>
+const ROLES=[
+{id:'overview',name:'Overview'},
+{id:'admin',name:'Admin'},
+{id:'dispatcher',name:'Dispatcher'},
+{id:'warehouse',name:'Warehouse'},
+{id:'owndriver',name:'DairyTop driver'},
+{id:'extdriver',name:'External driver'},
+{id:'carrier',name:'Carrier coordinator'},
+{id:'customer',name:'Customer'}
+];
+
+const DATA={
+admin:{
+ title:'Admin',tag:'Controls who may use the system, for how long, and keeps the record of everything done.',
+ sees:['Access','Approvals','Audit log'],
+ goal:'Only verified people hold access, access expires, and every action can be traced back to a person.',
+ tryit:'Demo: sign in as Admin. Open Access, then Approvals (Carrier Driver B is waiting), then Audit log.',
+ states:[['Invited','p-sky'],['Awaiting approval','p-amb'],['Active','p-gr'],['Suspended','p-red'],['Removed','p-g']],
+ stateNote:'Invited, then Awaiting approval after phone verification, then Active. Active people can be Suspended, then reactivated or Removed.',
+ steps:[
+  {t:'Invite a person',d:'Admin enters full name, a verified mobile or email, and the type: DairyTop driver, one-off external driver, carrier driver or carrier coordinator. External types get an access period of 1 day, 7 days or 30 days.',
+   r:[['Person','receives an invitation that expires; status shows Invited'],['Audit log','records who invited whom']]},
+  {t:'Person verifies their phone',d:'The person confirms the invitation by phone or email code. Only the phone control is proven at this point, nothing about licence or employer.',
+   r:[['Approvals','the person moves from Invited to Awaiting approval and appears in the approvals list']]},
+  {t:'Record the three checks',d:'In Approvals the admin records each check separately: identity and phone, driving licence or qualification, employment or carrier affiliation. Every check stores who did it, when, the outcome and an expiry date.',
+   r:[['Audit log','one entry per check, under the admin’s own name']]},
+  {t:'Approve access',d:'The Approve button stays disabled until all three checks have passed. Approval grants 30 days of access. Reject marks the request Removed.',
+   r:[['Dispatcher','the driver can now be picked for trips'],['Carrier coordinator','for pre-approved drivers the carrier’s delegation rule now accepts them automatically'],['Driver','can sign in and sees only work assigned to them']]},
+  {t:'Suspend access',d:'One click on Access. Takes effect immediately and is used for lost phones, ended contracts or safety concerns.',
+   r:[['Driver','active sessions are revoked; next action returns to the sign-in screen with a notice'],['Dispatcher','future trips of that driver go back to draft (own transport) or back to the carrier (carrier jobs), and an exception is raised'],['Warehouse and dispatcher','a handover is raised for any goods the person still holds'],['Audit log','keeps all earlier actions under the original identity']]},
+  {t:'Reactivate or remove',d:'Reactivating a DairyTop employee restores access. Reactivating an external driver sends them back to Approvals for a fresh set of checks. Removing keeps the history.',
+   r:[['Approvals','external drivers re-enter the approval list'],['Audit log','records the reactivation request or removal with the reason']]},
+  {t:'Review the audit log',d:'Filter by name, action or reference. Every entry shows when, who, their role, the action and the trip or order it touched. Corrections create a new version with a reason; nothing is overwritten.',
+   r:[['Lead or auditor','can answer who did what and when without asking anyone']]}
+ ],
+ matrix:[
+  ['Invite','Person gets a link, admin sees Invited','Nothing yet','Nothing yet'],
+  ['Approve','Dispatcher can plan with them','Driver can sign in','Carrier delegation rule applies'],
+  ['Suspend','Their future trips return to planning, exception raised','Sessions revoked at once','Handover raised for goods in custody'],
+  ['Reactivate (external)','Not usable until approved again','Cannot sign in until approved','Approvals shows fresh checks'],
+ ],
+ rules:['No passwords are shared: sign-in uses verified phone or email.','External access always has an end date and is never open-ended.','Offline data on a phone is limited to assigned work and expires; queued changes are re-checked against current access when they sync.','Customers never need an account.']
+},
+dispatcher:{
+ title:'Dispatcher',tag:'Turns imported orders into planned, assigned and monitored deliveries.',
+ sees:['Dispatch board','Trips','Traceability','Exceptions','Microfas'],
+ goal:'Every order line ends up delivered, returned or consciously left open, and nothing is counted twice.',
+ tryit:'Demo: sign in as Johan (dispatcher). Approve an open order, plan it, publish the trip.',
+ steps:[
+  {t:'Review imported orders',d:'Orders arrive from Microfas on the Dispatch board. The card shows missing information, such as unknown weight or missing delivery window, before anything can be planned.',
+   r:[['Microfas','stays the owner of commercial order data']]},
+  {t:'Approve the order',d:'The dispatcher ticks a confirmation and approves. Approval releases the quantity that remains to be planned.',
+   r:[['Audit log','records the approval']]},
+  {t:'Plan the delivery',d:'Choose the quantity per line and one of six transport methods: DairyTop transport, representative delivery, external individual driver, external transport company, postal or parcel delivery, customer collection. Partial deliveries are allowed; the rest stays on the order.',
+   r:[['Order','shows ordered, in delivery, accepted and remaining to plan per line']]},
+  {t:'Build and publish the trip',d:'Add stops to a trip draft, order them and publish. Own and representative trips go to the driver; carrier trips go to the carrier coordinator.',
+   r:[['DairyTop driver','sees the trip on Today'],['Carrier coordinator','sees a new transport job'],['Warehouse','sees a pick list for the trip']]},
+  {t:'Approve nominations',d:'When a carrier nominates a driver with no valid DairyTop approval, or uses a carrier without delegation, the dispatcher approves or declines the nomination.',
+   r:[['Carrier coordinator','sees the nomination accepted or declined'],['External driver','gets the trip only after approval']]},
+  {t:'Handle exceptions',d:'Shortages at loading, delays, refused goods, failed deliveries and disputes land on the Exceptions screen. A shortage must be approved before the truck may depart: re-plan the balance or keep it open. The order itself never changes unless the dispatcher decides.',
+   r:[['Driver','is blocked from departing until the shortage is approved'],['Order','balance returns to Remaining to plan after re-planning']]},
+  {t:'Trace and close',d:'Traceability answers: who collected how much, in which vehicle, who received how much, and what happened to the difference. The check shows Balanced when loaded equals accepted plus awaiting acknowledgement plus refused plus still on vehicle plus written off.',
+   r:[['Microfas','approved delivery results can be written back; write-back can be paused']]}
+ ],
+ matrix:[
+  ['Publish trip','Own driver sees it on Today','Carrier sees a job (carrier trips)','Warehouse sees a pick list'],
+  ['Approve shortage','Driver can depart','Warehouse sees the new planned quantity','Order balance back to planning'],
+  ['Resolve dispute','Customer link gets a corrected receipt','Warehouse receives any returns','Trace shows the outcome'],
+ ],
+ rules:['Nothing is overwritten: every correction is a new version with a reason.','Goods are never counted twice: loaded splits into accepted, awaiting acknowledgement, refused, on vehicle or written off.','Microfas owns the commercial order; DairyTop Delivery owns trips, loading, unloading and proof of delivery.']
+},
+warehouse:{
+ title:'Warehouse',tag:'Verifies what leaves and what comes back.',
+ sees:['Release requests','Pick lists','Returns'],
+ goal:'A truck leaves only with what was planned, with batch numbers recorded, and returned goods are booked back in.',
+ tryit:'Demo: first sign in as Driver One and request release with 75 of 80 bags, then sign in as Leon (warehouse).',
+ steps:[
+  {t:'Prepare from the pick list',d:'Accepted trips appear as pick lists with products, quantities and batch-tracked items marked.',
+   r:[['Driver','sees the same lines when loading']]},
+  {t:'Receive the release request',d:'The driver enters the quantity actually loaded and requests release. The card shows either Matches plan or Shortage with dispatch alerted.',
+   r:[['Dispatcher','gets a Shortage at loading exception if the loaded quantity is below plan']]},
+  {t:'Choose batch numbers and release',d:'For batch-tracked products the warehouse must pick the batch numbers first. Release stays disabled until they are chosen.',
+   r:[['Driver','sees the load as Released'],['Trace','records the batch on the delivery line']]},
+  {t:'Goods leave',d:'After release, and after the dispatcher has approved any shortage, the driver departs. Custody passes to the driver.',
+   r:[['Dispatcher','sees the trip In transit with last location ping']]},
+  {t:'Receive returns',d:'Refused or damaged goods that came back appear under Returns. The warehouse confirms receipt, which closes the return and balances the delivery.',
+   r:[['Trace','difference is now shown as returned and received'],['Dispatcher','return record is closed']]}
+ ],
+ matrix:[
+  ['Release load','Driver can depart (if no open shortage)','Dispatcher sees In transit','Trace shows batch numbers'],
+  ['Confirm return','Return closed','Trace shows returned goods received','Order balance stays correct'],
+ ],
+ rules:['Release is blocked until batch numbers are chosen for batch-tracked products.','The warehouse never edits the order; differences go to the dispatcher.']
+},
+owndriver:{
+ title:'DairyTop driver',tag:'Loads, drives, unloads and collects the customer’s acknowledgement on a phone.',
+ sees:['Today','Trip','Issues','History'],
+ goal:'Every stop ends with proof: counts, location, damage, and the customer’s own acknowledgement.',
+ tryit:'Demo: sign in as Driver One. Start loading, enter 75 instead of 80 bags, then request release.',
+ steps:[
+  {t:'Accept the trip',d:'The trip appears under Today with stops and weight. The driver accepts or declines.',
+   r:[['Dispatcher','sees the trip as Accepted']]},
+  {t:'Load and request release',d:'The driver enters the loaded quantity per line. A lower number raises a shortage; the order stays unchanged. Then the driver asks the warehouse for release.',
+   r:[['Warehouse','receives the release request'],['Dispatcher','gets the shortage exception']]},
+  {t:'Depart',d:'Departure unlocks only after warehouse release and, if there is a shortage, dispatcher approval.',
+   r:[['Dispatcher','sees In transit and live location pings']]},
+  {t:'Arrive and confirm location',d:'At the stop the driver confirms the location. Unloading cannot start without it.',
+   r:[['Trace','stores the arrival time and location']]},
+  {t:'Unload and record differences',d:'Enter unloaded quantity per line and the number of damaged items with a reason.',
+   r:[['Trace','unloaded and refused quantities now exist']]},
+  {t:'Collect the acknowledgement',d:'Three ways: send the customer a secure link with a one-time code, let the customer sign on the driver’s device, or record that nobody was available. Unattended delivery is only possible where permission is on file.',
+   r:[['Customer','receives the link or signs on the phone'],['Dispatcher','sees awaiting acknowledgement or closed']]},
+  {t:'Report issues and work offline',d:'Delays, closed roads and problems go under Issues. If the signal drops, actions queue on the phone and sync later; the record keeps both the event time and the sync time.',
+   r:[['Dispatcher','sees delays as exceptions'],['Audit log','shows event time versus sync time']]}
+ ],
+ matrix:[
+  ['Send customer link','Customer opens the receipt page','Stop shows awaiting acknowledgement','Dispatcher can resend or void the link'],
+  ['Report delay','Dispatcher sees an open exception','Customer unaffected until dispatcher acts','Audit log entry'],
+ ],
+ rules:['A driver sees only trips assigned to them.','Language can be switched to English, Dutch or German.','If the driver is replaced mid-trip a handover is recorded and goods in custody move to the new driver.']
+},
+extdriver:{
+ title:'External driver',tag:'A one-off or carrier driver who sees only the one trip they were nominated for.',
+ sees:['Today','Trip','Issues','History'],
+ goal:'Give outside drivers exactly enough access to do one job, and no more.',
+ tryit:'Demo: sign in as Marijke (carrier), accept and nominate Carrier Driver A, then sign in as Carrier Driver A.',
+ steps:[
+  {t:'Be invited and approved',d:'Admin invites the driver with a time-limited access period and records the three checks. Carrier drivers can instead be nominated by their carrier.',
+   r:[['Admin','sees the driver in Access with the access end date']]},
+  {t:'Receive the trip',d:'After approval or automatic delegation, the driver sees one trip and nothing else. The app can be switched to Dutch or German.',
+   r:[['Dispatcher','sees the nominated driver and vehicle on the trip']]},
+  {t:'Accept and carry out',d:'Same steps as a DairyTop driver: load, depart, unload, acknowledgement. The driver cannot see other trips or customers.',
+   r:[['Carrier coordinator','sees progress on their Deliveries screen']]},
+  {t:'Access ends',d:'Access expires automatically at the end date or when the admin suspends it. Suspension mid-job removes future assignments and raises a handover.',
+   r:[['Dispatcher','must re-plan the trip'],['Admin','audit log shows the suspension']]}
+ ],
+ matrix:[
+  ['Nominated','Driver sees only that trip','Dispatcher sees name and vehicle','Carrier sees Accepted'],
+  ['Suspended','Sessions revoked','Trip back to planning','Handover raised'],
+ ],
+ rules:['Access is always time-limited.','Pre-approved drivers of a carrier with a delegation rule are accepted automatically; everyone else needs dispatcher approval.']
+},
+carrier:{
+ title:'Carrier coordinator',tag:'Works for an external transport company: accepts jobs and nominates drivers.',
+ sees:['Transport jobs','Deliveries','Drivers & vehicles'],
+ goal:'Carriers handle their own drivers while DairyTop keeps control over who may touch the goods.',
+ tryit:'Demo: sign in as Marijke (Carrier A coordinator). A transport job is waiting.',
+ steps:[
+  {t:'Receive a job',d:'The dispatcher sends a trip to the carrier. The coordinator sees stops, weight, delivery window and equipment needs such as a pallet truck.',
+   r:[['Dispatcher','sees the trip as Offered to carrier']]},
+  {t:'Accept and nominate',d:'Accept and nominate an existing driver, or add a new driver, or decline.',
+   r:[['Dispatcher','sees the answer immediately']]},
+  {t:'Delegation rule decides',d:'Carrier A has a delegation rule: drivers with a valid DairyTop approval are accepted automatically. Carrier B has none: every nomination goes to the dispatcher. A new driver always needs DairyTop approval first.',
+   r:[['Dispatcher','approves or declines when needed'],['Admin','runs the checks for a new driver in Approvals']]},
+  {t:'Follow progress',d:'Deliveries shows the carrier’s own trips and the Drivers & vehicles screen shows approval status and expiry.',
+   r:[['Driver','receives the trip once approved']]}
+ ],
+ matrix:[
+  ['Nominate approved driver (Carrier A)','Driver sees the trip at once','Dispatcher sees it accepted','No extra approval'],
+  ['Nominate any driver (Carrier B)','Dispatcher must approve','Driver waits','Audit log entry'],
+  ['Decline','Trip returns to the dispatcher to re-plan','—','—'],
+ ],
+ rules:['A coordinator sees only their own carrier’s jobs, drivers and vehicles.','The delegation rule is set per carrier by DairyTop.']
+},
+customer:{
+ title:'Customer',tag:'The farm that receives the goods. No account, no password.',
+ sees:['A delivery-specific link','A receipt page'],
+ goal:'The customer confirms what they actually received, in their own words and on their own phone.',
+ tryit:'Demo: as Driver One at the stop, send the link, then choose Customer on the login screen.',
+ steps:[
+  {t:'Receive the secure link',d:'After unloading, the driver sends a link that works for this delivery only. It goes to the contact on file.',
+   r:[['Driver','sees the stop as Awaiting acknowledgement']]},
+  {t:'Enter the one-time code',d:'The customer proves who they are with a code sent to their phone. A wrong code is rejected. The receipt version is part of the link, so if the counts change later the old link stops working.',
+   r:[['Audit log','records the verified phone and time']]},
+  {t:'Check what arrived',d:'The page shows each product with what was sent and what was unloaded.',
+   r:[]},
+  {t:'Accept or report differences',d:'Accept all, or accept with differences by entering how many items were refused or damaged and the reason. Plain Accept is disabled whenever differences are entered.',
+   r:[['Warehouse','gets a return record for refused goods'],['Dispatcher','sees the stop closed with the difference'],['Trace','shows accepted and returned quantities with the receiver’s name']]},
+  {t:'Other outcomes',d:'The customer can sign on the driver’s phone instead. If nobody is there the driver records it; unattended delivery is only allowed where permission is on file. A later complaint becomes a dispute that the dispatcher resolves.',
+   r:[['Dispatcher','sees a dispute exception and resolves it']]}
+ ],
+ matrix:[
+  ['Accept all','Stop closed','Dispatcher sees Balanced trace','Order line accepted in full'],
+  ['Accept with differences','Stop closed','Warehouse gets a return','Trace names the receiver and counts'],
+  ['Nobody available','Driver records the outcome','Dispatcher decides next step','Unattended only with permission'],
+ ],
+ rules:['No account is created for customers.','The page is available in English, Dutch and German.','Only verified receivers can confirm.']
+}
+};
+
+const FLOW=[
+ ['Microfas','Order is imported with customer, product and quantity.'],
+ ['Dispatcher','Approves the order, plans the delivery and publishes a trip.'],
+ ['Carrier coordinator','If the job is outsourced, accepts and names the driver.'],
+ ['Admin','Makes sure every outside driver has valid, time-limited access.'],
+ ['Warehouse + driver','Driver loads, warehouse chooses batches and releases.'],
+ ['Driver','Drives, confirms location, unloads and counts damage.'],
+ ['Customer','Opens the secure link, enters the code and accepts or reports differences.'],
+ ['Warehouse','Receives any refused or damaged goods back.'],
+ ['Dispatcher','Reviews the trace and closes; results can go back to Microfas.']
+];
+
+const nav=document.getElementById('nav'),view=document.getElementById('view');
+nav.innerHTML=ROLES.map(r=>`<button role="tab" data-id="${r.id}">${r.name}</button>`).join('');
+nav.addEventListener('click',e=>{const b=e.target.closest('button');if(b)go(b.dataset.id)});
+view.addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)go(b.dataset.go)});
+
+function go(id){try{history.replaceState(null,'','#'+id)}catch(e){location.hash=id}render(id)}
+function esc(s){return String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+
+function overview(){
+ return `<h1>How an order reaches the customer</h1>
+ <p class="lead">Seven roles touch an order. Choose a role above to see what that person does, which screens they use, and what changes for everyone else when they act.</p>
+ <div class="card"><h2>End to end</h2><p class="hint">The same delivery seen as a sequence of hand-offs.</p>
+  <div class="tl">${FLOW.map((f,i)=>`<div class="row"><div class="k">${i+1}</div><div class="who">${esc(f[0])}</div><div>${esc(f[1])}</div></div>`).join('')}</div></div>
+ <div class="card"><h2>Roles at a glance</h2><p class="hint">Click a role for its full workflow.</p>
+  <div class="rolegrid">${ROLES.slice(1).map(r=>`<button class="rolecard" data-go="${r.id}"><h3>${r.name}</h3><p>${esc(DATA[r.id].tag)}</p></button>`).join('')}</div></div>
+ <div class="card"><h2>Who can see what</h2>
+  <div class="scroll"><table><thead><tr><th>Role</th><th>Sees</th><th>Cannot see</th></tr></thead><tbody>
+  <tr><td><b>Admin</b></td><td>All users, approvals, audit log</td><td>Does not plan or deliver</td></tr>
+  <tr><td><b>Dispatcher</b></td><td>All orders, trips, exceptions, trace</td><td>Does not manage access</td></tr>
+  <tr><td><b>Warehouse</b></td><td>Pick lists, release requests, returns</td><td>Orders and trips outside release</td></tr>
+  <tr><td><b>DairyTop driver</b></td><td>Own assigned trips</td><td>Other drivers’ trips</td></tr>
+  <tr><td><b>External driver</b></td><td>Only the nominated trip</td><td>Everything else</td></tr>
+  <tr><td><b>Carrier coordinator</b></td><td>Own carrier’s jobs and drivers</td><td>Other carriers and DairyTop internals</td></tr>
+  <tr><td><b>Customer</b></td><td>One receipt page for one delivery</td><td>Everything else, no account</td></tr>
+  </tbody></table></div></div>`;
+}
+
+function role(id){
+ const d=DATA[id];
+ const states=d.states?`<div class="card"><h2>Account status</h2><p class="hint">${esc(d.stateNote)}</p><div class="states">${d.states.map((s,i)=>`<span class="pill ${s[1]}">${s[0]}</span>${i<d.states.length-1?'<span class="ar">›</span>':''}`).join('')}</div></div>`:'';
+ const steps=d.steps.map((s,i)=>`<div class="step ${i%2?'alt':''}"><div class="n">${i+1}</div><div class="sb"><h3>${esc(s.t)}</h3><p>${esc(s.d)}</p>${s.r.length?`<div class="ref">${s.r.map(r=>`<div><b>${esc(r[0])}:</b> ${esc(r[1])}</div>`).join('')}</div>`:''}</div></div>`).join('');
+ const mat=d.matrix?`<div class="card"><h2>When this person acts, what changes</h2><p class="hint">Reflections on the other roles.</p><div class="scroll"><table><thead><tr><th>Action</th><th>Effect 1</th><th>Effect 2</th><th>Effect 3</th></tr></thead><tbody>${d.matrix.map(r=>`<tr><td><b>${esc(r[0])}</b></td>${r.slice(1).map(c=>`<td>${esc(c)}</td>`).join('')}</tr>`).join('')}</tbody></table></div></div>`:'';
+ return `<h1>${esc(d.title)}</h1><p class="lead">${esc(d.tag)}</p>
+ <div class="card"><div class="meta"><div><h3>Screens</h3><div class="chips">${d.sees.map(s=>`<span class="chip">${esc(s)}</span>`).join('')}</div></div><div><h3>Goal</h3>${esc(d.goal)}</div></div></div>
+ ${states}
+ <div class="card"><h2>Workflow</h2><p class="hint">Each step shows what the person does and what other roles see as a result.</p><div class="steps">${steps}</div></div>
+ ${mat}
+ <div class="card"><h2>Rules</h2><ul class="rules">${d.rules.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>
+ <div class="try"><span><b>Try it:</b> ${esc(d.tryit)}</span></div>`;
+}
+
+function render(id){
+ if(!ROLES.some(r=>r.id===id))id='overview';
+ nav.querySelectorAll('button').forEach(b=>b.setAttribute('aria-selected',b.dataset.id===id));
+ view.innerHTML=id==='overview'?overview():role(id);
+ window.scrollTo(0,0);
+}
+window.addEventListener('hashchange',()=>render(location.hash.slice(1)));
+render(location.hash.slice(1)||'overview');
+</script>
+</body>
+</html>
